@@ -62,6 +62,9 @@
     <Compile Include="Interop\WellKnownStateName22H2.cs" />
     <Compile Include="Interop\WellKnownStateName23H2.cs" />
     <Compile Include="Interop\WellKnownStateName24H2.cs" />
+    <Compile Include="Interop\WellKnownStateName25H2.cs" />
+    <Compile Include="Interop\WellKnownStateName26H1.cs" />
+    <Compile Include="Interop\WellKnownStateName26H2.cs" />
     <Compile Include="Interop\Win32Consts.cs" />
     <Compile Include="Interop\Win32Delegates.cs" />
     <Compile Include="Interop\Win32Enums.cs" />

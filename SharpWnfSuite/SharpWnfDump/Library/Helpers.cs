@@ -192,7 +192,6 @@ namespace SharpWnfDump.Library
                             }
                         }
 
-
                         Marshal.FreeHGlobal(pInfoBuffer);
                     }
                     else
@@ -264,6 +263,12 @@ namespace SharpWnfDump.Library
                     versionString = "Windows 11 Version 23H2";
                 else if (nBuildNumber == 26100)
                     versionString = "Windows 11 Version 24H2 or Windows Server 2025";
+                else if (nBuildNumber == 26200)
+                    versionString = "Windows 11 Version 25H2";
+                else if ((nBuildNumber == 28000) || (nBuildNumber == 28020))
+                    versionString = "Windows 11 Version 26H1";
+                else if (nBuildNumber == 26300)
+                    versionString = "Windows 11 Version 26H2";
             }
 
             return versionString;
@@ -317,6 +322,12 @@ namespace SharpWnfDump.Library
                     wnfName = Enum.GetName(typeof(WELL_KNOWN_WNF_NAME_23H2), stateName);
                 else if (Globals.BuildNumber == 26100)
                     wnfName = Enum.GetName(typeof(WELL_KNOWN_WNF_NAME_24H2), stateName);
+                else if (Globals.BuildNumber == 26200)
+                    wnfName = Enum.GetName(typeof(WELL_KNOWN_WNF_NAME_25H2), stateName);
+                else if ((Globals.BuildNumber == 28000) || (Globals.BuildNumber == 28020))
+                    wnfName = Enum.GetName(typeof(WELL_KNOWN_WNF_NAME_26H1), stateName);
+                else if (Globals.BuildNumber == 26300)
+                    wnfName = Enum.GetName(typeof(WELL_KNOWN_WNF_NAME_26H2), stateName);
             }
 
             if (string.IsNullOrEmpty(wnfName))
@@ -382,6 +393,12 @@ namespace SharpWnfDump.Library
                     value = (ulong)Enum.Parse(typeof(WELL_KNOWN_WNF_NAME_23H2), name.ToUpper());
                 else if (Globals.BuildNumber == 26100)
                     value = (ulong)Enum.Parse(typeof(WELL_KNOWN_WNF_NAME_24H2), name.ToUpper());
+                else if (Globals.BuildNumber == 26200)
+                    value = (ulong)Enum.Parse(typeof(WELL_KNOWN_WNF_NAME_25H2), name.ToUpper());
+                else if ((Globals.BuildNumber == 28000) || (Globals.BuildNumber == 28020))
+                    value = (ulong)Enum.Parse(typeof(WELL_KNOWN_WNF_NAME_26H1), name.ToUpper());
+                else if (Globals.BuildNumber == 26300)
+                    value = (ulong)Enum.Parse(typeof(WELL_KNOWN_WNF_NAME_26H2), name.ToUpper());
                 else
                     throw new NotSupportedException();
             }
