@@ -1,6 +1,7 @@
 ﻿using SharpWnfWriter.Library;
 using System;
 using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace SharpWnfWriter.Handler
@@ -98,6 +99,16 @@ namespace SharpWnfWriter.Handler
                 {
                     Console.WriteLine("[!] Failed to parse Int64 value.");
                 }
+            }
+            else if (!string.IsNullOrEmpty(options.GetValue("ascii")))
+            {
+                data = Encoding.ASCII.GetBytes(options.GetValue("ascii"));
+                Modules.UpdateWnfStateNameData(options.GetValue("WNF_NAME"), data);
+            }
+            else if (!string.IsNullOrEmpty(options.GetValue("unicode")))
+            {
+                data = Encoding.Unicode.GetBytes(options.GetValue("unicode"));
+                Modules.UpdateWnfStateNameData(options.GetValue("WNF_NAME"), data);
             }
             else if (!string.IsNullOrEmpty(options.GetValue("file")))
             {

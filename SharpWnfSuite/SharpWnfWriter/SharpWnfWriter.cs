@@ -17,6 +17,8 @@ namespace SharpWnfWriter
                 options.AddParameter(false, "w", "word", null, "Specifies a Int16 value to send.");
                 options.AddParameter(false, "d", "dword", null, "Specifies a Int32 value to send.");
                 options.AddParameter(false, "q", "qword", null, "Specifies a Int64 value to send.");
+                options.AddParameter(false, "a", "ascii", null, "Specifies a ASCII string to send.");
+                options.AddParameter(false, "u", "unicode", null, "Specifies a Unicode string to send.");
                 options.AddParameter(false, "f", "file", null, "Specifies a file path contains data to send.");
                 options.AddArgument(true, "WNF_NAME", "WNF State Name.");
                 options.Parse(args);
