@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.31829.152
+# Visual Studio Version 18
+VisualStudioVersion = 18.7.11919.86 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharpWnfDump", "SharpWnfDump\SharpWnfDump.csproj", "{B5821F63-BD3B-45B9-8CD6-E244065ADA32}"
 EndProject
@@ -14,6 +14,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharpWnfScan", "SharpWnfScan\SharpWnfScan.csproj", "{7C010515-C5EA-4D4C-BF0C-AB1EB5C8766E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharpWnfInject", "SharpWnfInject\SharpWnfInject.csproj", "{81A44141-AB0C-4923-978B-0F9E528E8EFC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharpWnfWriter", "SharpWnfWriter\SharpWnfWriter.csproj", "{09DFB1F1-8F7A-4CE0-B5BD-02ECAC2B2F6C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{81A44141-AB0C-4923-978B-0F9E528E8EFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81A44141-AB0C-4923-978B-0F9E528E8EFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81A44141-AB0C-4923-978B-0F9E528E8EFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{09DFB1F1-8F7A-4CE0-B5BD-02ECAC2B2F6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09DFB1F1-8F7A-4CE0-B5BD-02ECAC2B2F6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09DFB1F1-8F7A-4CE0-B5BD-02ECAC2B2F6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09DFB1F1-8F7A-4CE0-B5BD-02ECAC2B2F6C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
