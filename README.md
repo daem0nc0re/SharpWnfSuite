@@ -729,7 +729,7 @@ Sample shellcodes to execute notepad are located at [Shellcode directory](./Shar
 
 [Back to Top](#sharpwnfsuite)
 
-[Project](./SharpWnfSuite/SharpWnfInject)
+[Project](./SharpWnfSuite/SharpWnfWriter)
 
 This tool is designed to send data to WNF State Name:
 
