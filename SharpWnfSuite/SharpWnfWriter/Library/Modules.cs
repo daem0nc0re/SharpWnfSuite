@@ -26,7 +26,7 @@ namespace SharpWnfWriter.Library
             else if (Regex.IsMatch(wnfStateName, "WNF(_[0-9a-z])+", RegexOptions.IgnoreCase))
             {
                 var value = Helpers.GetWnfStateNameValue(wnfStateName.ToUpper());
-                stateNameString = wnfStateName;
+                stateNameString = wnfStateName.ToUpper();
 
                 if (value != 0)
                     stateName = new WnfStateName(value);
