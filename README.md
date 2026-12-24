@@ -13,6 +13,7 @@ When I develop additional tools for Windows Notification Facility, they will be 
         + [SharpWnfServer](#sharpwnfserver)
         + [SharpWnfScan](#sharpwnfscan)
         + [SharpWnfInject](#sharpwnfinject)
+        + [SharpWnfWriter](#sharpwnfwriter)
     + [KernelPrimitive](#kernelprimitive)
     + [WnfCallbackPayload](#wnfcallbackpayload)
     + [Reference](#reference)
@@ -722,6 +723,106 @@ PS C:\Dev> .\SharpWnfInject.exe -p 5800 -n WNF_SHEL_WINDOWSTIP_CONTENT_PUBLISHED
 
 If you want to enable `SeDebugPrivilege`, set `-d` flag and execute with administrative privilege.
 Sample shellcodes to execute notepad are located at [Shellcode directory](./SharpWnfSuite/Shellcode).
+
+
+### SharpWnfWriter
+
+[Back to Top](#sharpwnfsuite)
+
+[Project](./SharpWnfSuite/SharpWnfInject)
+
+This tool is designed to send data to WNF State Name:
+
+```
+PS C:\Dev> .\SharpWnfWriter.exe -h
+
+SharpWnfWriter - Tool to send data to Windows Notification Facility State Name
+
+Usage: SharpWnfWriter.exe [Options] <WNF_NAME>
+
+        -h, --help    : Displays this help message.
+        -e, --empty   : Flag to send empty data.
+        -b, --byte    : Specifies a byte value to send.
+        -w, --word    : Specifies a Int16 value to send.
+        -d, --dword   : Specifies a Int32 value to send.
+        -q, --qword   : Specifies a Int64 value to send.
+        -a, --ascii   : Specifies a ASCII string to send.
+        -u, --unicode : Specifies a Unicode string to send.
+        -f, --file    : Specifies a file path contains data to send.
+        WNF_NAME      : WNF State Name.
+
+[!] WNF_NAME option is required.
+```
+
+This tool would help with investigating triggers using WNF.
+Some services and scheduled tasks can be triggered by updating WNF State Name data.
+Non-administrative user can start following services:
+
+| Service Name | Binary | State Name |
+| :--- | :--- | :--- |
+| `BluetoothUserService` | `C:\WINDOWS\System32\svchost.exe` | `WNF_BLTH_BLUETOOTH_QUICKPAIR_STATUS_CHANGED` |
+| `CscService` | `C:\WINDOWS\System32\svchost.exe` | `WNF_CSC_SERVICE_START` |
+| `embeddedmode` | `C:\WINDOWS\System32\svchost.exe` | `WNF_IOT_EMBEDDED_MODE_POLICY_VALUE_CHANGED` |
+| `GameInputSvc` | `C:\WINDOWS\System32\GameInputSvc.exe` | `WNF_INPT_GAMEINPUT_CLIENT_ACTIVITY` |
+| `GraphicsPerfSvc` | `C:\WINDOWS\System32\svchost.exe` | `WNF_DX_GPM_TARGET` |
+| `NcbService` | `C:\WINDOWS\System32\svchost.exe` | `WNF_SHEL_IMMERSIVE_SHELL_RUNNING` |
+| `PcaSvc` | `C:\WINDOWS\System32\svchost.exe` | `WNF_CMPT_BLOCKED_APP` |
+| `PushToInstall` | `C:\WINDOWS\System32\svchost.exe` | `WNF_PTI_WNS_RECEIVED` |
+| `SystemEventsBroker` | `C:\WINDOWS\System32\svchost.exe` | `WNF_SHEL_IMMERSIVE_SHELL_RUNNING` |
+| `TimeBrokerSvc` | `C:\WINDOWS\System32\svchost.exe` | `WNF_SHEL_IMMERSIVE_SHELL_RUNNING` |
+| `tzautoupdate` | `C:\WINDOWS\System32\svchost.exe` | `WNF_SHEL_LOGON_COMPLETE`, `WNF_SHEL_DEVICE_UNLOCKED` |
+
+For example, we can start `GameInputSvc` service with non-administrative user as follows:
+
+```
+PS C:\Dev> sc.exe query GameInputSvc
+
+SERVICE_NAME: GameInputSvc
+        TYPE               : 10  WIN32_OWN_PROCESS
+        STATE              : 1  STOPPED
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+PS C:\Dev> sc.exe start GameInputSvc
+[SC] StartService: OpenService FAILED 5:
+
+Access is denied.
+
+PS C:\Dev> .\SharpWnfWriter.exe -e WNF_INPT_GAMEINPUT_CLIENT_ACTIVITY
+[*] OS version is Windows 11 Version 26H2.
+[*] WNF State Name: WNF_INPT_GAMEINPUT_CLIENT_ACTIVITY (0x15960024A3BC3075)
+[*] Sending empty data.
+[+] Data is sent successfully.
+[*] Done.
+
+PS C:\Dev> sc.exe query GameInputSvc
+
+SERVICE_NAME: GameInputSvc
+        TYPE               : 10  WIN32_OWN_PROCESS
+        STATE              : 4  RUNNING
+                                (STOPPABLE, NOT_PAUSABLE, ACCEPTS_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+```
+
+Some scheduled tasks, like services, can be triggered using WNF.
+
+| Task Path | Binary | State Name |
+| :--- | :--- | :--- |
+| `\Microsoft\Windows\Subscription\EnableLicenseAcquisition` | `C:\WINDOWS\System32\ClipRenew.exe` | `WNF_SHEL_OOBE_USER_LOGON_COMPLETE` |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task` | `C:\WINDOWS\System32\usoclient.exe` | `WNF_SHEL_OOBE_USER_LOGON_COMPLETE` |
+| `\Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work` | `C:\WINDOWS\System32\usoclient.exe` | `WNF_SHEL_OOBE_USER_LOGON_COMPLETE` |
+| `\Microsoft\Windows\Windows Error Reporting\QueueReporting` | `C:\WINDOWS\System32\wermgr.exe` | `WNF_WER_QUEUED_REPORTS` |
+
+`\Microsoft\Windows\Windows Error Reporting\QueueReporting` task can be triggered by updating WNF State Name.
+This task is known for being able to launch `wermgr.exe` with SYSTEM privileges as follows (for more details, see [@sailay1996's WerTrigger](https://github.com/sailay1996/wertrigger)):
+
+
+![](./figures/QueueReporting.png)
+
 
 
 ## KernelPrimitive
