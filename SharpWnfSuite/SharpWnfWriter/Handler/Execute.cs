@@ -24,7 +24,12 @@ namespace SharpWnfWriter.Handler
 
             byte[] data;
 
-            if (!string.IsNullOrEmpty(options.GetValue("byte")))
+            if (options.GetFlag("empty"))
+            {
+                data = new byte[] { };
+                Modules.UpdateWnfStateNameData(options.GetValue("WNF_NAME"), data);
+            }
+            else if (!string.IsNullOrEmpty(options.GetValue("byte")))
             {
                 try
                 {

@@ -13,6 +13,7 @@ namespace SharpWnfWriter
             {
                 options.SetTitle("SharpWnfWriter - Tool to send data to Windows Notification Facility State Name");
                 options.AddFlag(false, "h", "help", "Displays this help message.");
+                options.AddFlag(false, "e", "empty", "Flag to send empty data.");
                 options.AddParameter(false, "b", "byte", null, "Specifies a byte value to send.");
                 options.AddParameter(false, "w", "word", null, "Specifies a Int16 value to send.");
                 options.AddParameter(false, "d", "dword", null, "Specifies a Int32 value to send.");

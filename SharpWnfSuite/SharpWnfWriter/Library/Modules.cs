@@ -68,10 +68,18 @@ namespace SharpWnfWriter.Library
                 nDataSize = 0x1000;
             }
 
-            Console.WriteLine("[*] Sending {0} byte(s) data to WNF State Name {1}...",
-                data.Length,
-                stateName.Data.ToString("X16"));
-            Console.WriteLine("[*] Input Data:\n\n{0}", HexDump.Dump(data, (uint)nDataSize, 0));
+            if (nDataSize > 0)
+            {
+                Console.WriteLine("[*] Sending {0} byte(s) data to WNF State Name {1}...",
+                    data.Length,
+                    stateName.Data.ToString("X16"));
+                Console.WriteLine("[*] Input Data:\n\n{0}", HexDump.Dump(data, (uint)nDataSize, 0));
+            }
+            else
+            {
+                Console.WriteLine("[*] Sending empty data.");
+            }
+
             bSuccess = Helpers.WriteWnfStateNameData(stateName, data, nDataSize);
 
             if (bSuccess)
